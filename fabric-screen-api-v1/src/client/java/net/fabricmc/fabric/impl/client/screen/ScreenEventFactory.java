@@ -132,6 +132,34 @@ public final class ScreenEventFactory {
 		});
 	}
 
+	public static Event<ScreenKeyboardEvents.AllowCharType> createAllowCharTypeEvent() {
+		return EventFactory.createArrayBacked(ScreenKeyboardEvents.AllowCharType.class, callbacks -> (screen, context) -> {
+			for (ScreenKeyboardEvents.AllowCharType callback : callbacks) {
+				if (!callback.allowCharType(screen, context)) {
+					return false;
+				}
+			}
+
+			return true;
+		});
+	}
+
+	public static Event<ScreenKeyboardEvents.BeforeCharType> createBeforeCharTypeEvent() {
+		return EventFactory.createArrayBacked(ScreenKeyboardEvents.BeforeCharType.class, callbacks -> (screen, context) -> {
+			for (ScreenKeyboardEvents.BeforeCharType callback : callbacks) {
+				callback.beforeCharType(screen, context);
+			}
+		});
+	}
+
+	public static Event<ScreenKeyboardEvents.AfterCharType> createAfterCharTypeEvent() {
+		return EventFactory.createArrayBacked(ScreenKeyboardEvents.AfterCharType.class, callbacks -> (screen, context) -> {
+			for (ScreenKeyboardEvents.AfterCharType callback : callbacks) {
+				callback.afterCharType(screen, context);
+			}
+		});
+	}
+
 	// Mouse Events
 
 	public static Event<ScreenMouseEvents.AllowMouseClick> createAllowMouseClickEvent() {

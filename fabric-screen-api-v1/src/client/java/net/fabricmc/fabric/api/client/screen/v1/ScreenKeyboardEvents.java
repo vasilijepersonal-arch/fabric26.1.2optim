@@ -19,6 +19,7 @@ package net.fabricmc.fabric.api.client.screen.v1;
 import java.util.Objects;
 
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
 
 import net.fabricmc.fabric.api.event.Event;
@@ -50,7 +51,7 @@ public final class ScreenKeyboardEvents {
 	}
 
 	/**
-	 * An event that is called before a key press is processed for a screen.
+	 * An event called before a key press is processed for a screen.
 	 *
 	 * @return the event
 	 */
@@ -61,7 +62,7 @@ public final class ScreenKeyboardEvents {
 	}
 
 	/**
-	 * An event that is called after a key press is processed for a screen.
+	 * An event called after a key press is processed for a screen.
 	 *
 	 * @return the event
 	 */
@@ -83,7 +84,7 @@ public final class ScreenKeyboardEvents {
 	}
 
 	/**
-	 * An event that is called after the release of a key is processed for a screen.
+	 * An event called before the release of a key is processed for a screen.
 	 *
 	 * @return the event
 	 */
@@ -94,7 +95,7 @@ public final class ScreenKeyboardEvents {
 	}
 
 	/**
-	 * An event that is called after the release a key is processed for a screen.
+	 * An event called after the release a key is processed for a screen.
 	 *
 	 * @return the event
 	 */
@@ -102,6 +103,39 @@ public final class ScreenKeyboardEvents {
 		Objects.requireNonNull(screen, "Screen cannot be null");
 
 		return ScreenExtensions.getExtensions(screen).fabric_getAfterKeyReleaseEvent();
+	}
+
+	/**
+	 * An event that checks if typing a character should be allowed.
+	 *
+	 * @return the event
+	 */
+	public static Event<AllowCharType> allowCharType(Screen screen) {
+		Objects.requireNonNull(screen, "Screen cannot be null");
+
+		return ScreenExtensions.getExtensions(screen).fabric_getAllowCharTypeEvent();
+	}
+
+	/**
+	 * An event called before typing a character is processed for a screen.
+	 *
+	 * @return the event
+	 */
+	public static Event<BeforeCharType> beforeCharType(Screen screen) {
+		Objects.requireNonNull(screen, "Screen cannot be null");
+
+		return ScreenExtensions.getExtensions(screen).fabric_getBeforeCharTypeEvent();
+	}
+
+	/**
+	 * An event called after typing a character is processed for a screen.
+	 *
+	 * @return the event
+	 */
+	public static Event<AfterCharType> afterCharType(Screen screen) {
+		Objects.requireNonNull(screen, "Screen cannot be null");
+
+		return ScreenExtensions.getExtensions(screen).fabric_getAfterCharTypeEvent();
 	}
 
 	private ScreenKeyboardEvents() {
@@ -179,5 +213,42 @@ public final class ScreenKeyboardEvents {
 		 * @see <a href="https://www.glfw.org/docs/3.3/group__mods.html">Modifier key flags</a>
 		 */
 		void afterKeyRelease(Screen screen, KeyInput context);
+	}
+
+	@FunctionalInterface
+	public interface AllowCharType {
+		/**
+		 * Checks if typing a character should be allowed.
+		 *
+		 * @param context the context of typing the character, containing the codepoint and modifiers
+		 * @return whether the character should be typed
+		 * @see CharInput#asString()
+		 * @see <a href="https://www.glfw.org/docs/3.3/group__mods.html">Modifier key flags</a>
+		 */
+		boolean allowCharType(Screen screen, CharInput context);
+	}
+
+	@FunctionalInterface
+	public interface BeforeCharType {
+		/**
+		 * Called before a character is typed.
+		 *
+		 * @param context the context of typing the character, containing the codepoint and modifiers
+		 * @see CharInput#asString()
+		 * @see <a href="https://www.glfw.org/docs/3.3/group__mods.html">Modifier key flags</a>
+		 */
+		void beforeCharType(Screen screen, CharInput context);
+	}
+
+	@FunctionalInterface
+	public interface AfterCharType {
+		/**
+		 * Called after a character is typed.
+		 *
+		 * @param context the context of typing the character, containing the codepoint and modifiers
+		 * @see CharInput#asString()
+		 * @see <a href="https://www.glfw.org/docs/3.3/group__mods.html">Modifier key flags</a>
+		 */
+		void afterCharType(Screen screen, CharInput context);
 	}
 }
