@@ -80,12 +80,17 @@ public final class ScreenTests implements ClientModInitializer {
 					.orElseThrow(() -> new AssertionError("Failed to find the \"Stop Sound\" button in the screen's elements"));
 
 			ScreenKeyboardEvents.allowKeyPress(screen).register((_screen, context) -> {
-				LOGGER.info("After Pressed, Context: {}", context);
+				LOGGER.info("Allow Key Press, Context: {}", context);
 				return true; // Let actions continue
 			});
 
 			ScreenKeyboardEvents.afterKeyPress(screen).register((_screen, context) -> {
-				LOGGER.warn("Pressed, Context: {}", context);
+				LOGGER.warn("After Key Press, Context: {}", context);
+			});
+
+			ScreenKeyboardEvents.allowCharType(screen).register((_screen, context) -> {
+				LOGGER.warn("Allow Char Type, Context: {}, Character: {}", context, context.asString());
+				return true;
 			});
 		} else if (screen instanceof CreativeInventoryScreen) {
 			Screens.getButtons(screen).add(new TestButtonWidget());

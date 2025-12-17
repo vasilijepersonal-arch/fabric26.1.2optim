@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import net.minecraft.client.Keyboard;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
 
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -36,7 +37,7 @@ abstract class KeyboardMixin {
 
 		if (screen != null) {
 			if (!ScreenKeyboardEvents.allowKeyPress(screen).invoker().allowKeyPress(screen, ctx)) {
-				// Set this press action as handled
+				// Set this action as handled
 				return true;
 			}
 
@@ -59,7 +60,7 @@ abstract class KeyboardMixin {
 
 		if (screen != null) {
 			if (!ScreenKeyboardEvents.allowKeyRelease(screen).invoker().allowKeyRelease(screen, ctx)) {
-				// Set this release action as handled
+				// Set this action as handled
 				return true;
 			}
 
@@ -70,6 +71,29 @@ abstract class KeyboardMixin {
 
 		if (screen != null) {
 			ScreenKeyboardEvents.afterKeyRelease(screen).invoker().afterKeyRelease(screen, ctx);
+		}
+
+		return result;
+	}
+
+	@WrapOperation(method = "onChar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;charTyped(Lnet/minecraft/client/input/CharInput;)Z"))
+	private boolean invokeCharTypedEvents(Screen screen, CharInput charInput, Operation<Boolean> operation) {
+		// The screen passed to events is the same as the screen the handler method is called on,
+		// regardless of whether the screen changes within the handler or event invocations.
+
+		if (screen != null) {
+			if (!ScreenKeyboardEvents.allowCharType(screen).invoker().allowCharType(screen, charInput)) {
+				// Set this action as handled
+				return true;
+			}
+
+			ScreenKeyboardEvents.beforeCharType(screen).invoker().beforeCharType(screen, charInput);
+		}
+
+		boolean result = operation.call(screen, charInput);
+
+		if (screen != null) {
+			ScreenKeyboardEvents.afterCharType(screen).invoker().afterCharType(screen, charInput);
 		}
 
 		return result;
