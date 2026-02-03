@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * Represents a boolean value which can be true, false or refer to a default value.
+ * Represents a boolean value which can be {@code true}, {@code false} or refer to a default value.
  */
 public enum TriState implements StringRepresentable {
 	/**
@@ -71,7 +71,7 @@ public enum TriState implements StringRepresentable {
 	/**
 	 * Gets the value of the tri-state.
 	 *
-	 * @return true if the tri-state is {@link TriState#TRUE},
+	 * @return {@code true} if the tri-state is {@link TriState#TRUE},
 	 * otherwise false.
 	 */
 	public boolean get() {

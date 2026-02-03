@@ -286,7 +286,7 @@ public interface BiomeModificationContext {
 		/**
 		 * Removes all carvers with the given key from this biome.
 		 *
-		 * @return True if any carvers were removed.
+		 * @return {@code true} if any carvers were removed.
 		 */
 		boolean removeCarver(ResourceKey<ConfiguredWorldCarver<?>> configuredCarverKey);
 	}
@@ -318,7 +318,7 @@ public interface BiomeModificationContext {
 		void addSpawn(MobCategory spawnGroup, MobSpawnSettings.SpawnerData spawnEntry, int weight);
 
 		/**
-		 * Removes any spawns matching the given predicate from this biome, and returns true if any matched.
+		 * Removes any spawns matching the given predicate from this biome, and returns {@code true} if any matched.
 		 *
 		 * <p>Associated JSON property: <code>spawners</code>.
 		 */
@@ -329,7 +329,7 @@ public interface BiomeModificationContext {
 		 *
 		 * <p>Associated JSON property: <code>spawners</code>.
 		 *
-		 * @return True if any spawns were removed.
+		 * @return {@code true} if any spawns were removed.
 		 */
 		default boolean removeSpawnsOfEntityType(EntityType<?> entityType) {
 			return removeSpawns((spawnGroup, spawnEntry) -> spawnEntry.type() == entityType);

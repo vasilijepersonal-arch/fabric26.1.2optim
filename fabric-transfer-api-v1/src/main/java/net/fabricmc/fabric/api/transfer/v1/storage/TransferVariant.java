@@ -34,7 +34,7 @@ import net.minecraft.core.component.DataComponentPatch;
  */
 public interface TransferVariant<O> {
 	/**
-	 * Return true if this variant is blank, and false otherwise.
+	 * Return {@code true} if this variant is blank, and {@code false} otherwise.
 	 */
 	boolean isBlank();
 
@@ -54,16 +54,16 @@ public interface TransferVariant<O> {
 	DataComponentMap getComponentMap();
 
 	/**
-	 * Return true if this variant has a component changes.
+	 * Returns {@code true} if this variant has component changes.
 	 */
 	default boolean hasComponents() {
 		return !getComponents().isEmpty();
 	}
 
 	/**
-	 * Return true if the tag of this variant matches the passed tag, and false otherwise.
+	 * Return {@code true} if the tag of this variant matches the passed tag, and {@code false} otherwise.
 	 *
-	 * <p>Note: True is returned if both tags are {@code null}.
+	 * <p>Note: {@code true} is returned if both tags are {@code null}.
 	 */
 	default boolean componentsMatch(DataComponentPatch other) {
 		return Objects.equals(getComponents(), other);

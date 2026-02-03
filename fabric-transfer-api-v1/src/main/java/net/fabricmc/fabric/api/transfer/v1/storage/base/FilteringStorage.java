@@ -113,14 +113,14 @@ public abstract class FilteringStorage<T> implements Storage<T> {
 	}
 
 	/**
-	 * Return true if insertion of the passed resource should be forwarded to the backing storage, or false if it should fail.
+	 * Return {@code true} if insertion of the passed resource should be forwarded to the backing storage, or {@code false} if it should fail.
 	 */
 	protected boolean canInsert(T resource) {
 		return true;
 	}
 
 	/**
-	 * Return true if extraction of the passed resource should be forwarded to the backing storage, or false if it should fail.
+	 * Return  {@code true} if extraction of the passed resource should be forwarded to the backing storage, or {@code false} if it should fail.
 	 */
 	protected boolean canExtract(T resource) {
 		return true;

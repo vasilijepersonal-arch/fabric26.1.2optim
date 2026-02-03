@@ -90,14 +90,14 @@ public interface ImplementedInventory extends WorldlyContainer {
 	}
 
 	/**
-	 * Returns true if the stack can be inserted in the slot at the side.
+	 * Returns {@code true} if the stack can be inserted in the slot at the side.
 	 *
 	 * <p>The default implementation returns true.
 	 *
 	 * @param slot  the slot
 	 * @param stack the stack
 	 * @param side  the side
-	 * @return true if the stack can be inserted
+	 * @return {@code true} if the stack can be inserted
 	 */
 	@Override
 	default boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
@@ -105,9 +105,10 @@ public interface ImplementedInventory extends WorldlyContainer {
 	}
 
 	/**
-	 * Returns true if the stack can be extracted from the slot at the side.
+	 * Returns {@code true} if the stack can be inserted in the slot at the side.
 	 *
 	 * <p>The default implementation returns true.
+	 *
 	 *
 	 * @param slot  the slot
 	 * @param stack the stack
@@ -134,7 +135,7 @@ public interface ImplementedInventory extends WorldlyContainer {
 	}
 
 	/**
-	 * @return true if this inventory has only empty stacks, false otherwise
+	 * @return {@code true} if this inventory has only empty stacks, {@code false} otherwise
 	 */
 	@Override
 	default boolean isEmpty() {
@@ -168,7 +169,7 @@ public interface ImplementedInventory extends WorldlyContainer {
 	 *
 	 * @param slot  the slot
 	 * @param count the item count
-	 * @return a stack
+	 * @return the removed stack with count {@code count} or {@link ItemStack#EMPTY} if no item is present at that slot, the count is 0, or the slot is not in the inventory.
 	 */
 	@Override
 	default ItemStack removeItem(int slot, int count) {
@@ -184,7 +185,7 @@ public interface ImplementedInventory extends WorldlyContainer {
 	/**
 	 * Removes the current stack in the {@code slot} and returns it.
 	 *
-	 * <p>The default implementation uses {@link ContainerHelper#removeStack(List, int)}
+	 * <p>The default implementation uses {@link ContainerHelper#takeItem(List, int)}
 	 *
 	 * @param slot the slot
 	 * @return the removed stack
@@ -197,7 +198,7 @@ public interface ImplementedInventory extends WorldlyContainer {
 	/**
 	 * Replaces the current stack in the {@code slot} with the provided stack.
 	 *
-	 * <p>If the stack is too big for this inventory ({@link Container#getMaxCountPerStack()} ()}),
+	 * <p>If the stack is too big for this inventory ({@link Container#getMaxStackSize()}),
 	 * it gets resized to this inventory's maximum amount.
 	 *
 	 * @param slot  the slot
@@ -213,7 +214,7 @@ public interface ImplementedInventory extends WorldlyContainer {
 	}
 
 	/**
-	 * Clears {@linkplain #getItems() the item list}}.
+	 * Clears the {@linkplain #getItems() item list}.
 	 */
 	@Override
 	default void clearContent() {

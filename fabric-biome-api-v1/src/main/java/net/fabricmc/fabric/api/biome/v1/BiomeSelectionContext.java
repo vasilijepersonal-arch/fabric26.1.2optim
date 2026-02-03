@@ -43,7 +43,7 @@ public interface BiomeSelectionContext {
 	Holder<Biome> getBiomeRegistryEntry();
 
 	/**
-	 * Returns true if this biome contains a placed feature referencing a configured feature with the given key.
+	 * Returns {@code true} if this biome contains a placed feature referencing a configured feature with the given key.
 	 */
 	default boolean hasFeature(ResourceKey<ConfiguredFeature<?, ?>> key) {
 		List<HolderSet<PlacedFeature>> featureSteps = getBiome().getGenerationSettings().features();
@@ -60,7 +60,7 @@ public interface BiomeSelectionContext {
 	}
 
 	/**
-	 * Returns true if this biome contains a placed feature with the given key.
+	 * Returns {@code true} if this biome contains a placed feature with the given {@linkplain ResourceKey key}.
 	 */
 	default boolean hasPlacedFeature(ResourceKey<PlacedFeature> key) {
 		List<HolderSet<PlacedFeature>> featureSteps = getBiome().getGenerationSettings().features();
@@ -89,9 +89,8 @@ public interface BiomeSelectionContext {
 	 * from this biomes feature list.
 	 */
 	Optional<ResourceKey<PlacedFeature>> getPlacedFeatureKey(PlacedFeature placedFeature);
-
 	/**
-	 * Returns true if the configured structure with the given key can start in this biome in any chunk generator
+	 * Returns {@code true} if the configured structure with the given key can start in this biome in any chunk generator
 	 * used by the current world-save.
 	 */
 	boolean validForStructure(ResourceKey<Structure> key);

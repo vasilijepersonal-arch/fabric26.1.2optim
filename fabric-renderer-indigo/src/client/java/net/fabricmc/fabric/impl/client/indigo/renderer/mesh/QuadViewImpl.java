@@ -53,7 +53,7 @@ import net.fabricmc.fabric.impl.client.indigo.renderer.helper.NormalHelper;
 public class QuadViewImpl implements QuadView {
 	@Nullable
 	protected Direction nominalFace;
-	/** True when face normal, light face, or geometry flags may not match geometry. */
+	/** {@code true} when face normal, light face, or geometry flags may not match geometry. */
 	protected boolean isGeometryInvalid = true;
 	protected final Vector3f faceNormal = new Vector3f();
 
@@ -165,12 +165,12 @@ public class QuadViewImpl implements QuadView {
 		return (normalFlags() & (1 << vertexIndex)) != 0;
 	}
 
-	/** True if any vertex normal has been set. */
+	/** Returns: {@code true} if any vertex normal has been set. */
 	public final boolean hasVertexNormals() {
 		return normalFlags() != 0;
 	}
 
-	/** True if all vertex normals have been set. */
+	/** Returns: {@code true} if all vertex normals have been set. */
 	public final boolean hasAllVertexNormals() {
 		return (normalFlags() & 0b1111) == 0b1111;
 	}
