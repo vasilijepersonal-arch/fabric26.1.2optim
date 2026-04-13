@@ -26,7 +26,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.tags.TagKey;
 
 @Mixin(targets = "net.minecraft.core.MappedRegistry$TagSet$2")
-public interface SimpleRegistryTagLookup2Accessor<T> {
+public interface MappedRegistryTagSet2Accessor<T> {
 	@Accessor("val$tags")
 	Map<TagKey<T>, HolderSet.Named<T>> fabric_getTagMap();
 

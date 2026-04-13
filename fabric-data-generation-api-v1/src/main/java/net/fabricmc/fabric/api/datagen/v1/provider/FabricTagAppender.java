@@ -16,6 +16,9 @@
 
 package net.fabricmc.fabric.api.datagen.v1.provider;
 
+import java.util.Collection;
+import java.util.stream.Stream;
+
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.tags.TagKey;
 
@@ -34,7 +37,58 @@ public interface FabricTagAppender<E, T> {
 		return (TagAppender<E, T>) this;
 	}
 
+	/**
+	 * Forces a tag key into the tag, bypassing any errors resulting from the
+	 * tag not existing at runtime.
+	 * @param tag The tag to force into the contents of the tag
+	 * @return this, for chaining
+	 */
 	default TagAppender<E, T> forceAddTag(TagKey<T> tag) {
+		return (TagAppender<E, T>) this;
+	}
+
+	/**
+	 * Removes an entry from the tag.
+	 * @param element The entry to remove from the contents of the tag
+	 * @return this, for chaining
+	 */
+	default TagAppender<E, T> remove(E element) {
+		return (TagAppender<E, T>) this;
+	}
+
+	/**
+	 * Removes multiple entries from the tag.
+	 * @param elements The entries to remove from the contents of the tag
+	 * @return this, for chaining
+	 */
+	default TagAppender<E, T> remove(final E... elements) {
+		return (TagAppender<E, T>) this;
+	}
+
+	/**
+	 * Removes multiple entries from the tag.
+	 * @param elements The entries to remove from the contents of the tag
+	 * @return this, for chaining
+	 */
+	default TagAppender<E, T> removeAll(final Collection<E> elements) {
+		return (TagAppender<E, T>) this;
+	}
+
+	/**
+	 * Removes multiple entries from the tag.
+	 * @param elements The entries to remove from the contents of the tag
+	 * @return this, for chaining
+	 */
+	default TagAppender<E, T> removeAll(final Stream<E> elements) {
+		return (TagAppender<E, T>) this;
+	}
+
+	/**
+	 * Removes all entries of the specified tag from the tag.
+	 * @param tag The tag to remove from the contents of the tag
+	 * @return this, for chaining
+	 */
+	default TagAppender<E, T> removeTag(TagKey<T> tag) {
 		return (TagAppender<E, T>) this;
 	}
 }
